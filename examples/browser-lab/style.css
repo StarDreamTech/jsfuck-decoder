@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:#14213b;background:#f8f6ef}
+main{width:min(1140px,94%);margin:0 auto}
+header,footer,section,.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{color:#505b70;padding:16px 0;font-size:14px}
+header{border-bottom:1px solid #ccd1d2}
+header b{color:#152139;font-size:17px}
+section{padding:30px 0 24px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em}
+h2{font-size:21px;margin:20px 0 4px}
+p{font-size:15px;color:#53617a}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{--accent:#8dacf9;border:1px solid #d4d7db;border-top:6px solid var(--accent);background:white;border-radius:16px;padding:20px;display:flex;flex-direction:column}
+article:nth-child(2){--accent:#66c8a7}
+article:nth-child(3){--accent:#ff905d}
+article:nth-child(4){--accent:#b99deb}
+article:nth-child(5){--accent:#edbd59}
+article:nth-child(6){--accent:#78ccdf}
+.top{flex-wrap:wrap}
+.top b{font:600 14px ui-monospace,monospace}
+a{font-size:13px;color:#4058b8;text-underline-offset:3px}
+pre{min-height:122px;margin:16px 0;padding:14px;background:#15213b;border-radius:10px;font:15px/1.55 ui-monospace,monospace;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.bottom{margin-top:auto}
+small{font-size:14px;color:#53617a}
+[data-state=ok] small{color:#057557}
+[data-state=changed] small,[data-state=failed] small{color:#ac370e}
+button{background:#263ebe;border:0;border-radius:10px;color:white;font:inherit;font-weight:600;cursor:pointer;padding:10px 20px}
+.bottom button{background:#ecf0ff;color:#2d45bd;padding:8px 17px;font-size:15px}
+button:disabled{opacity:.5;cursor:wait}
+button:hover{filter:brightness(.93)}
+@media(max-width:980px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#grid{grid-template-columns:1fr}header span{font-size:12px}section{padding:18px 0}article{padding:16px}h2{margin-top:12px}}

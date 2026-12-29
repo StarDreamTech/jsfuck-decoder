@@ -1,5 +1,5 @@
 # JSFuck Decoder
-用 AST 静态还原经典 JSFuck 表达式，附 Node.js 库、命令行、离线解码页和四篇中文教程。
+用 AST 静态还原经典 JSFuck 表达式，附 Node.js 库、命令行、离线解码页和十篇中文教程和六组浏览器实验。
 
 ## 两分钟上手
 
@@ -31,7 +31,7 @@ console.log(inspect('(![]+[])[+!![]]'))
 // { kind: 'string', text: 'a', wrapper: null, nodes: 9 }
 ```
 
-在另一个 Node.js 项目里可以执行 `npm install https://github.com/StarDreamTech/jsfuck-decoder.git#v0.1.1`，然后从 `@stardreamtech/jsfuck-decoder` 导入同名函数。也可以用 `npm install /本地路径/jsfuck-decoder`。项目尚未发布到 npm 注册表。
+在另一个 Node.js 项目里可以执行 `npm install https://github.com/StarDreamTech/jsfuck-decoder.git#v0.2.0`，然后从 `@stardreamtech/jsfuck-decoder` 导入同名函数。也可以用 `npm install /本地路径/jsfuck-decoder`。项目尚未发布到 npm 注册表。
 
 - `decode(input)` 返回文本。若要区分数字和字符串，请用 `inspect(input)`。
 - `inspect(input)` 返回 `kind`、`text`、`wrapper`、`nodes`。`kind: 'source'` 表示识别到源码外壳，`wrapper` 指出 `Function` 或 `eval`。节点数仅计算表达式树。
@@ -48,12 +48,25 @@ node bin/decode.js examples/star.txt > recovered.txt
 
 直接输出到交互式终端时使用 JSON 字符串转义。重定向到文件时保留原文，不追加换行。给不可信文本做日志记录时优先用 `--json`。解析失败退出码为 1，命令参数错误为 2。
 
-## 四篇入门教程
+## 第一辑 · 从混淆到编译器
 
 1. [JavaScript 混淆入门，先读懂一张字符串表](docs/01-obfuscation.md) · [博客阅读](https://blog.stardreamfly.com/p/178/)
 2. [JSFuck 解码实战，六种符号怎样拼出一个 a](docs/02-jsfuck.md) · [博客阅读](https://blog.stardreamfly.com/p/179/)
 3. [JSVMP 入门，写一台只会做减法的虚拟机](docs/03-jsvmp.md) · [博客阅读](https://blog.stardreamfly.com/p/180/)
 4. [LLVM IR 入门，为什么 4 减 9 会得到 251](docs/04-llvm.md) · [博客阅读](https://blog.stardreamfly.com/p/181/)
+
+## 第二辑 · 浏览器实验
+
+[下载六个实验](https://github.com/StarDreamTech/jsfuck-decoder/releases/latest/download/browser-lab.zip)，解压后在实验目录执行 `node serve.mjs`。打开 `http://127.0.0.1:4173/` 点击「全部运行」。需要 Node.js 20 或更新版本，无需安装额外依赖。
+
+5. [WebAssembly 入门，把 9 减 4 编译成一个 Wasm 模块](docs/05-wasm.md) · [博客阅读](https://blog.stardreamfly.com/p/182/)
+6. [二进制读写，同两个字节为何读出 258 和 513](docs/06-dataview.md) · [博客阅读](https://blog.stardreamfly.com/p/183/)
+7. [Web Worker 入门，把一万笔扣次记录交给后台计算](docs/07-worker.md) · [博客阅读](https://blog.stardreamfly.com/p/184/)
+8. [MessageChannel 实战，发完消息后数组怎么变空了](docs/08-channel.md) · [博客阅读](https://blog.stardreamfly.com/p/185/)
+9. [跨源 iframe 通信，怎样确认回信来自刚打开的窗口](docs/09-iframe.md) · [博客阅读](https://blog.stardreamfly.com/p/186/)
+10. [Deflate 压缩实测，为什么 5 个字节压完变成了 13 个](docs/10-deflate.md) · [博客阅读](https://blog.stardreamfly.com/p/187/)
+
+从源码运行时，先 `npm ci`，再 `npm run lab`。页面只依赖本机 4173、4174 端口。详见[运行和修改实验](examples/browser-lab/README.md)。
 
 ## 解码边界
 

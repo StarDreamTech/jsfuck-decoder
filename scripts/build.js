@@ -4,10 +4,11 @@ import { marked } from 'marked'
 
 const read = file => readFileSync(file, 'utf8')
 const docs = readdirSync('docs').filter(file => /^\d\d-.*\.md$/.test(file)).sort()
-const labels = ['JS 混淆','JSFuck','JSVMP','LLVM IR']
+const labels = ['JS 混淆','JSFuck','JSVMP','LLVM IR','Wasm','DataView','Worker','MessageChannel','iframe','Deflate']
+if (docs.length !== labels.length) throw Error('Missing guide label')
 const titles = docs.map(path => read('docs/' + path).split('\n')[0].slice(2))
 const lessons = labels.map((label,i) =>
-  '<a href="#guide-' + (i+1) + '"><b>0' + (i+1) + ' / ' + label + '</b>' +
+  '<a href="#guide-' + (i+1) + '"><b>' + String(i+1).padStart(2,'0') + ' / ' + label + '</b>' +
   titles[i].split('，').slice(1).join('，') + '</a>').join('')
 const articles = docs.map((file,i) => {
   const next = docs[i+1] ? '<a class="next" href="#guide-' + (i+2) + '">下一篇 · ' + titles[i+1] + ' →</a>'

@@ -1,6 +1,6 @@
 {
   "name": "@stardreamtech/jsfuck-decoder",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Statically decode classic JSFuck expressions and recover source without running the payload.",
   "type": "module",
   "exports": "./src/index.js",
@@ -16,7 +16,8 @@
   "scripts": {
     "test": "node --disallow-code-generation-from-strings --test test/*.test.js",
     "demo": "node examples/demo.js",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js && node scripts/build-lab.js",
+    "lab": "node scripts/build-lab.js && node dist/browser-lab/serve.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -29,7 +30,8 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "jsfuck": "0.4.0",
-    "marked": "18.4.5"
+    "marked": "18.4.5",
+    "wabt": "1.0.39"
   },
   "license": "MIT",
   "homepage": "https://github.com/StarDreamTech/jsfuck-decoder#readme"

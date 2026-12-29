@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>JSFuck 静态解码 · 星梦技术实验室</title>
+<style>/*STYLE*/</style>
+<header>
+  <div class="wrap row">
+    <a href="#decode" class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#344fe8"/><path d="M17 4q1 12 13 13-12 1-13 13Q16 18 4 17 16 16 17 4" fill="white"/><circle cx="25" cy="8" r="2" fill="#83eecc"/></svg>星梦技术实验室</a>
+    <nav><a href="#decode">解码器</a><a href="#guide-1">入门教程</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="tool">
+    <div class="row heading"><h1>JSFuck 静态解码</h1><span class="offline">离线可用</span></div>
+    <p class="intro">把 <code>[]()!+</code> 还原成可读文本。输入只在本机解析，解出的代码不会执行。</p>
+    <div class="samples"><span>试一试</span>
+      <button data-example="0">字母 a</button><button data-example="1">星锁示例</button><button data-example="2">中文和转义</button>
+    </div>
+    <div class="bench">
+      <section class="panel"><div class="row bar"><label for="input">六字符表达式</label><button id="clear">清空</button></div>
+        <textarea id="input" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="粘贴 JSFuck 表达式"></textarea>
+        <div class="row bottom"><span id="size"></span><button id="run">静态解码 <span aria-hidden="true">→</span></button></div>
+      </section>
+      <section class="panel result"><div class="row bar"><label for="output">还原结果</label><button id="copy" disabled>复制结果</button></div>
+        <textarea readonly id="output" placeholder="结果会显示在这里" spellcheck="false"></textarea>
+        <div class="row bottom"><span aria-live="polite" id="status"></span><button id="display" aria-pressed="false" disabled>显示转义</button></div>
+      </section>
+    </div>
+    <p id="hint"></p>
+    <details id="raw" hidden><summary>这个表达式也可以读作一段返回字符串的函数，查看原始函数体</summary><pre></pre></details>
+    <h2>从混淆读到编译器</h2>
+    <div class="lessons"><!--LESSONS--></div>
+  </section>
+  <section id="reader" hidden>
+    <aside><a href="#decode">← 返回解码器</a><div class="toc"><!--LESSONS--></div></aside>
+    <div class="body"><!--ARTICLES--></div>
+  </section>
+</main>
+<footer class="wrap row"><span>StarDreamTech</span><details><summary>开源依赖</summary><pre><!--NOTICE--></pre></details></footer>
+<script>/*JS*/</script>
+</html>

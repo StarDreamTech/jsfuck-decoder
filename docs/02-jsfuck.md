@@ -33,7 +33,18 @@
 
 ## 跑一次真实样本
 
-准备 Node.js 20 或更新版本。在配套仓库根目录执行 `npm ci`。把这段保存成 `try.mjs`，运行 `node --disallow-code-generation-from-strings try.mjs`，让 Node 同时禁用从字符串动态生成代码。
+想直接看结果，可以[下载单文件解码器](https://github.com/StarDreamTech/jsfuck-decoder/releases/latest/download/JSFuck.html)，用浏览器打开，点击「星锁示例」。切回「字母 a」，把下标换成 `+[]`，再点「静态解码」，看看能否得到 `f`。
+
+想跟着写代码，先装好 Git 和 Node.js 20 或更新版本，再取到[配套源码](https://github.com/StarDreamTech/jsfuck-decoder)。
+
+```sh
+git clone https://github.com/StarDreamTech/jsfuck-decoder.git
+cd jsfuck-decoder
+npm ci
+npm run demo
+```
+
+在项目根目录把下面的代码存成 `try.mjs`，运行 `node --disallow-code-generation-from-strings try.mjs`。这个选项让 Node 禁用从字符串动态生成代码。
 
 ```js
 import { readFileSync } from 'node:fs'
@@ -55,6 +66,8 @@ console.log('星锁🌟')
 ```
 
 注意最后一行，连 `console.log` 都保留下来了。若真的运行了那行源码，控制台只会出现星锁和星星。离线页的「星锁示例」用的就是这份 [JSFuck 0.5 编码器](https://github.com/aemkei/jsfuck/blob/6f8fdf31f18a4f2df3bf2576f313b3abeca4c89d/jsfuck.js) 生成的样本。
+
+要看解码器具体在哪一步拿到了 `a`，可以打开 [src/index.js](https://github.com/StarDreamTech/jsfuck-decoder/blob/main/src/index.js) 看 `inspect`。它用工作栈记下稍后要算的父节点，先处理两个子节点。等左边得到 `"false"`、右边得到 `1`，再由 [src/model.js](https://github.com/StarDreamTech/jsfuck-decoder/blob/main/src/model.js) 里的 `read` 取下标。换成不支持的调用，比如 `[]()`，会得到 `UNSUPPORTED`。
 
 ## 同一段编码，能有两个答案吗
 

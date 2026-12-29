@@ -3,7 +3,9 @@
 
 ## 两分钟上手
 
-需要 Node.js 20 或更新版本。使用有仓库读取权限的 GitHub 账号克隆项目。
+**[下载离线解码器与教程](https://github.com/StarDreamTech/jsfuck-decoder/releases/latest/download/JSFuck.html)**，直接用浏览器打开。点击「星锁示例」就能看到 AST 解码结果。页面无需登录或联网。
+
+从源码运行需要 Node.js 20 或更新版本。
 
 ```sh
 git clone https://github.com/StarDreamTech/jsfuck-decoder.git
@@ -29,7 +31,7 @@ console.log(inspect('(![]+[])[+!![]]'))
 // { kind: 'string', text: 'a', wrapper: null, nodes: 9 }
 ```
 
-在另一个 Node.js 项目里可以执行 `npm install /本地路径/jsfuck-decoder`，然后从 `@stardreamtech/jsfuck-decoder` 导入同名函数。
+在另一个 Node.js 项目里可以执行 `npm install https://github.com/StarDreamTech/jsfuck-decoder.git#v0.1.1`，然后从 `@stardreamtech/jsfuck-decoder` 导入同名函数。也可以用 `npm install /本地路径/jsfuck-decoder`。项目尚未发布到 npm 注册表。
 
 - `decode(input)` 返回文本。若要区分数字和字符串，请用 `inspect(input)`。
 - `inspect(input)` 返回 `kind`、`text`、`wrapper`、`nodes`。`kind: 'source'` 表示识别到源码外壳，`wrapper` 指出 `Function` 或 `eval`。节点数仅计算表达式树。
@@ -48,10 +50,10 @@ node bin/decode.js examples/star.txt > recovered.txt
 
 ## 四篇入门教程
 
-1. [JavaScript 混淆入门，先读懂一张字符串表](docs/01-obfuscation.md)
-2. [JSFuck 解码实战，六种符号怎样拼出一个 a](docs/02-jsfuck.md)
-3. [JSVMP 入门，写一台只会做减法的虚拟机](docs/03-jsvmp.md)
-4. [LLVM IR 入门，为什么 4 减 9 会得到 251](docs/04-llvm.md)
+1. [JavaScript 混淆入门，先读懂一张字符串表](docs/01-obfuscation.md) · [博客阅读](https://blog.stardreamfly.com/p/178/)
+2. [JSFuck 解码实战，六种符号怎样拼出一个 a](docs/02-jsfuck.md) · [博客阅读](https://blog.stardreamfly.com/p/179/)
+3. [JSVMP 入门，写一台只会做减法的虚拟机](docs/03-jsvmp.md) · [博客阅读](https://blog.stardreamfly.com/p/180/)
+4. [LLVM IR 入门，为什么 4 减 9 会得到 251](docs/04-llvm.md) · [博客阅读](https://blog.stardreamfly.com/p/181/)
 
 ## 解码边界
 
@@ -64,3 +66,7 @@ node bin/decode.js examples/star.txt > recovered.txt
 ## 验证
 
 `npm test` 在禁用字符串动态代码生成的条件下测试解码器与 CLI，同时运行教程中受版本控制的示例。安装 Clang 可启用 C 和 IR 对照测试。样本来源和生成参数见 [测试说明](test/fixtures/README.md)。
+
+## 许可
+
+本项目采用 [MIT 许可证](LICENSE)。离线文件附带 Acorn 的版权与许可声明，测试使用的上游 JSFuck 编码器保留其原有许可。

@@ -4,7 +4,7 @@
 
 ## 先把结果写下来
 
-把这一篇的两个 JavaScript 代码块依次存进 `card.mjs`，用 `node card.mjs` 运行。第一段就是我们要保留的行为。
+准备好 [Node.js](https://nodejs.org/zh-cn)，把这一篇的两个 JavaScript 代码块依次存进 `card.mjs`，用 `node card.mjs` 运行。第一段就是我们要保留的行为。
 
 ```js
 function remaining(card) {
@@ -14,7 +14,7 @@ const card = { total: 9, used: 4 }
 console.log(remaining(card))
 ```
 
-压缩工具可能把函数写成 `function remaining(t){return t.total-t.used}`。改短局部变量、去掉空格能减少体积。读者仍然能一眼看出它在做减法。
+**压缩**通常关注文件体积，**混淆**关注读者能否轻易理解程序。两者有时会用到相同的手段。比如压缩工具可能把函数写成 `function remaining(t){return t.total-t.used}`。改短局部变量、去掉空格能减少体积。读者仍然能一眼看出它在做减法。
 
 ## 看看哪里开始难读
 

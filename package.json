@@ -1,6 +1,6 @@
 {
   "name": "@stardreamtech/jsfuck-decoder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Statically decode classic JSFuck expressions and recover source without running the payload.",
   "type": "module",
   "exports": "./src/index.js",
@@ -30,5 +30,7 @@
     "esbuild": "0.28.2",
     "jsfuck": "0.4.0",
     "marked": "18.4.5"
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/StarDreamTech/jsfuck-decoder#readme"
 }
